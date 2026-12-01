@@ -2,8 +2,6 @@
 (() => {
   const canvas = document.querySelector('#diamond');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d', {alpha:true});
-  if (!ctx) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const spin = document.querySelector('.diamond-spin');
   const picker = [...document.querySelectorAll('[data-facet]')];
@@ -41,8 +39,6 @@
   const normalize=v=>{const d=Math.hypot(...v)||1;return v.map(n=>n/d);};
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  const light=normalize([-.65,.85,1.15]);
-  const second=normalize([.8,-.25,.9]);
   let width=0,height=0,dpr=1,visible=true,frame=0,last=0;
   let yaw=-.45,pitch=.38,velY=0,velX=0,target=null;
   let rotating=!motion.matches,drag=null,hoverFacet=-1;
@@ -55,57 +51,157 @@
   }
   function projection(v) {
     const perspective=4.8/(4.8-v[2]);
-    const scale=Math.min(width*.34,height*.46);
-    return [width/2+v[0]*scale*perspective,height*.43-v[1]*scale*perspective];
+    const scale=width/3.1;
+    return [width/2+v[0]*scale*perspective,height*.5-(v[1]+.2)*scale*perspective];
+  }
+  function createOpticalRenderer(canvas) {
+    const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});
+    if(!gl)return null;
+    // Supporting planes of the cut: trace through the complete solid, not alpha-painted faces.
+    const planes=[];
+    for(let i=0;i<vertices.length-2;i++)for(let j=i+1;j<vertices.length-1;j++)for(let k=j+1;k<vertices.length;k++){
+      const a=vertices[i],b=vertices[j],c=vertices[k];
+      let n=cross(b.map((v,q)=>v-a[q]),c.map((v,q)=>v-a[q]));
+      const len=Math.hypot(...n);if(len<1e-7)continue;n=n.map(v=>v/len);
+      let d=dot(n,a),positive=false,negative=false;
+      for(const v of vertices){const side=dot(n,v)-d;if(side>1e-5)positive=true;if(side< -1e-5)negative=true;if(positive&&negative)break;}
+      if(positive&&negative)continue;
+      if(positive){n=n.map(v=>-v);d=-d;}
+      if(!planes.some(p=>Math.abs(p[0]-n[0])+Math.abs(p[1]-n[1])+Math.abs(p[2]-n[2])+Math.abs(p[3]-d)<1e-4))planes.push([...n,d]);
+    }
+    const vertexSource=`#version 300 es
+    in vec2 aPosition;
+    void main(){gl_Position=vec4(aPosition,0.0,1.0);}`;
+    const fragmentSource=`#version 300 es
+    precision highp float;
+    precision highp sampler2D;
+    uniform vec2 uResolution;
+    uniform mat3 uRotation;
+    uniform sampler2D uPlanes;
+    uniform float uHover;
+    out vec4 outColor;
+    const int PLANE_COUNT=${planes.length};
+    const float IOR=2.42;
+    const float EPS=.0003;
+    vec4 plane(int i){return texelFetch(uPlanes,ivec2(i,0),0);}
+    float panel(vec2 p,vec2 center,vec2 size,float feather){vec2 a=abs(p-center);vec2 m=vec2(1.)-smoothstep(size,size+vec2(feather),a);return m.x*m.y;}
+    vec3 studio(vec3 direction){
+      vec3 d=normalize(direction);
+      vec2 uv=vec2(atan(d.x,d.z),asin(clamp(d.y,-1.,1.)));
+      vec3 light=mix(vec3(.006,.009,.007),vec3(.028,.034,.032),smoothstep(-.5,.8,d.y));
+      // Large rectangular studio sources create crisp reflections across the cut.
+      light+=vec3(3.2,3.35,3.45)*panel(uv,vec2(-.92,.36),vec2(.17,.73),.035);
+      light+=vec3(1.7,1.83,1.93)*panel(uv,vec2(1.23,.29),vec2(.34,.62),.045);
+      light+=vec3(2.5,2.4,2.13)*panel(uv,vec2(0.,1.24),vec2(2.8,.16),.055);
+      light+=vec3(1.85,1.91,1.90)*panel(uv,vec2(-2.50,.25),vec2(.38,.66),.04);
+      light+=vec3(.9,.95,1.02)*panel(uv,vec2(2.52,.04),vec2(.15,.55),.025);
+      light+=vec3(.24,.18,.09)*panel(uv,vec2(.2,-.68),vec2(1.2,.10),.07);
+      return light;
+    }
+    bool hitSolid(vec3 ro,vec3 rd,out float enter,out float leave,out vec3 normal){
+      enter=-1e5;leave=1e5;normal=vec3(0.);
+      for(int i=0;i<PLANE_COUNT;i++){
+        vec4 p=plane(i);float denom=dot(p.xyz,rd),distance=p.w-dot(p.xyz,ro);
+        if(abs(denom)<1e-7){if(distance<0.)return false;continue;}
+        float t=distance/denom;
+        if(denom<0.){if(t>enter){enter=t;normal=p.xyz;}}
+        else leave=min(leave,t);
+        if(leave<enter)return false;
+      }
+      return leave>max(enter,0.);
+    }
+    bool nextSurface(vec3 ro,vec3 rd,out float distance,out vec3 normal){
+      distance=1e5;normal=vec3(0.);
+      for(int i=0;i<PLANE_COUNT;i++){
+        vec4 p=plane(i);float denom=dot(p.xyz,rd);
+        if(denom>1e-6){float t=(p.w-dot(p.xyz,ro))/denom;if(t>EPS*.1&&t<distance){distance=t;normal=p.xyz;}}
+      }
+      return distance<1e4;
+    }
+    float fresnel(float cosine,float n1,float n2){
+      float r=(n1-n2)/(n1+n2);r*=r;
+      return r+(1.-r)*pow(1.-clamp(cosine,0.,1.),5.);
+    }
+    vec3 filmic(vec3 c){return clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);}
+    void main(){
+      vec2 p=gl_FragCoord.xy/uResolution*2.-1.;
+      float aspect=uResolution.x/uResolution.y;
+      mat3 inverseRotation=transpose(uRotation);
+      vec3 ray=inverseRotation*normalize(vec3(p.x*1.55,p.y*1.55/aspect,-4.8));
+      vec3 origin=inverseRotation*vec3(0.,-.2,4.8);
+      float enter,leave;vec3 n;
+      if(!hitSolid(origin,ray,enter,leave,n)){outColor=vec4(0.);return;}
+      vec3 entry=origin+ray*enter;
+      float firstReflection=fresnel(-dot(ray,n),1.,IOR);
+      vec3 radiance=studio(uRotation*reflect(ray,n))*firstReflection;
+      vec3 throughput=vec3(1.-firstReflection);
+      vec3 insideRay=refract(ray,n,1./IOR);
+      vec3 insideOrigin=entry-n*EPS;
+      for(int bounce=0;bounce<6;bounce++){
+        float distance;vec3 normal;
+        if(!nextSurface(insideOrigin,insideRay,distance,normal))break;
+        vec3 point=insideOrigin+insideRay*distance;
+        throughput*=exp(-vec3(.007,.003,.009)*distance);
+        vec3 transmitted=refract(insideRay,-normal,IOR);
+        if(dot(transmitted,transmitted)>.001){
+          float f=fresnel(dot(insideRay,normal),IOR,1.);
+          // Small wavelength separation at the exit adds restrained spectral fire.
+          vec3 red=refract(insideRay,-normal,2.407);
+          vec3 blue=refract(insideRay,-normal,2.451);
+          if(dot(red,red)<.001)red=transmitted;
+          if(dot(blue,blue)<.001)blue=transmitted;
+          vec3 spectral=vec3(studio(uRotation*red).r,studio(uRotation*transmitted).g,studio(uRotation*blue).b);
+          radiance+=throughput*(1.-f)*spectral;
+          throughput*=f;
+        }
+        // If refraction is impossible, all energy continues as an internal reflection.
+        insideRay=reflect(insideRay,normal);
+        insideOrigin=point-normal*EPS;
+        if(max(throughput.r,max(throughput.g,throughput.b))<.006)break;
+      }
+      float edge= smoothstep(0.,.018,leave-enter);
+      vec3 color=pow(filmic(radiance*(1.12+uHover*.05)),vec3(1./2.2));
+      outColor=vec4(color,edge);
+    }`;
+    function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.warn('Gem shader:',gl.getShaderInfoLog(sh));gl.deleteShader(sh);return null;}return sh;}
+    const vs=shader(gl.VERTEX_SHADER,vertexSource),fragment=shader(gl.FRAGMENT_SHADER,fragmentSource);
+    if(!vs||!fragment)return null;
+    const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fragment);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){console.warn('Gem program:',gl.getProgramInfoLog(program));return null;}
+    gl.useProgram(program);
+    const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const attribute=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(attribute);gl.vertexAttribPointer(attribute,2,gl.FLOAT,false,0,0);
+    const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,planes.length,1,0,gl.RGBA,gl.FLOAT,new Float32Array(planes.flat()));
+    gl.uniform1i(gl.getUniformLocation(program,'uPlanes'),0);
+    const resolution=gl.getUniformLocation(program,'uResolution'),rotation=gl.getUniformLocation(program,'uRotation'),hover=gl.getUniformLocation(program,'uHover');
+    canvas.dataset.renderer='refractive-webgl2';canvas.dataset.opticalPlanes=String(planes.length);
+    return {draw(yaw,pitch,highlight){
+      gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(program);
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+      gl.uniformMatrix3fv(rotation,false,new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]));
+      gl.uniform2f(resolution,canvas.width,canvas.height);gl.uniform1f(hover,highlight?1:0);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }};
+  }
+  const renderer=createOpticalRenderer(canvas);
+  if(!renderer){
+    const replacement=canvas.cloneNode(false);replacement.dataset.renderer='canvas-fallback';canvas.replaceWith(replacement);
+    const fallback=document.createElement('script');fallback.src='diamond-canvas.js';document.head.append(fallback);return;
   }
   function draw() {
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+    renderer.draw(yaw,pitch,hoverFacet>=0);
+    // Lightweight projected geometry is retained only for pointer hit testing.
     const transformed=vertices.map(rotate);
     polygons=faces.map((f,index)=>{
       const points=f.ids.map(id=>transformed[id]);
       const center=points.reduce((a,v)=>a.map((x,i)=>x+v[i]/points.length),[0,0,0]);
-      const a=points[1].map((x,i)=>x-points[0][i]),b=points[2].map((x,i)=>x-points[0][i]);
-      let normal=normalize(cross(a,b));
+      let normal=normalize(cross(points[1].map((x,i)=>x-points[0][i]),points[2].map((x,i)=>x-points[0][i])));
       if(dot(normal,center)<0)normal=normal.map(v=>-v);
-      return {points:points.map(projection),normal,z:center[2],kind:f.kind,index};
+      return {points:points.map(projection),normal,z:center[2],index};
     }).sort((a,b)=>a.z-b.z);
-    for(const f of polygons) {
-      const n=f.normal,front=n[2]>-.015;
-      const diffuse=Math.max(0,dot(n,light)),rim=Math.max(0,dot(n,second));
-      const fresnel=Math.pow(1-Math.max(0,n[2]),3);
-      const reflection=Math.pow(Math.max(0,Math.sin(n[0]*8+n[1]*4.8)),10);
-      const sharp=Math.pow(Math.max(0,dot(n,normalize([-.2,.35,1]))),28);
-      let luminance=36+diffuse*142+rim*37+reflection*47+sharp*85;
-      const warm=Math.max(0,n[0]*.8+n[1]*.2);
-      let r=clamp(luminance+warm*28,0,255),g=clamp(luminance+12,0,255),b=clamp(luminance+14-warm*35,0,255);
-      let alpha=front ? .39+diffuse*.35+fresnel*.14 : .12+rim*.09;
-      if(f.kind==='belt'){r=213;g=224;b=216;alpha=front?.65:.2;}
-      if(f.index===hoverFacet && front){r=Math.min(255,r+35);g=Math.min(255,g+26);b=Math.min(255,b+9);alpha=.9;}
-      const p=f.points; ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(v=>ctx.lineTo(v[0],v[1]));ctx.closePath();
-      if(front) {
-        const minX=Math.min(...p.map(v=>v[0])),maxX=Math.max(...p.map(v=>v[0]));
-        const minY=Math.min(...p.map(v=>v[1])),maxY=Math.max(...p.map(v=>v[1]));
-        const gradient=ctx.createLinearGradient(minX,minY,maxX+.1,maxY+.1);
-        gradient.addColorStop(0,`rgba(${r},${g},${b},${alpha})`);
-        gradient.addColorStop(.52,`rgba(${clamp(r+22,0,255)},${clamp(g+20,0,255)},${clamp(b+14,0,255)},${Math.min(1,alpha+.12)})`);
-        gradient.addColorStop(1,`rgba(${r*.7},${g*.74},${b*.74},${alpha})`);
-        ctx.fillStyle=gradient;
-      } else ctx.fillStyle=`rgba(${r},${g},${b},${alpha})`;
-      ctx.fill();
-      ctx.strokeStyle=front?`rgba(232,237,216,${.09+diffuse*.28+sharp*.35})`:'rgba(196,216,203,.08)';
-      ctx.lineWidth=f.kind==='belt'?.9:.65;ctx.stroke();
-    }
-    // Highlights belong to the geometry, not to an unrelated particle field.
-    const highlights=transformed.map((v,i)=>({p:projection(v),z:v[2],i})).filter(v=>v.z>.55&&v.i<40);
-    for(const h of highlights) {
-      const energy=Math.pow(Math.max(0,Math.sin(yaw*1.6+h.i*.86)),36);
-      if(energy<.14)continue;
-      const [x,y]=h.p,size=3+energy*6;
-      ctx.save();ctx.globalAlpha=energy*.8;
-      const glow=ctx.createRadialGradient(x,y,0,x,y,size*2.7);glow.addColorStop(0,'rgba(255,244,206,.65)');glow.addColorStop(1,'rgba(255,244,206,0)');
-      ctx.fillStyle=glow;ctx.fillRect(x-size*3,y-size*3,size*6,size*6);
-      ctx.strokeStyle='#fff5d5';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x-size,y);ctx.lineTo(x+size,y);ctx.moveTo(x,y-size*.8);ctx.lineTo(x,y+size*.8);ctx.stroke();ctx.restore();
-    }
   }
   function tick(now) {
     frame=0;
@@ -126,8 +222,10 @@
   }
   function wake(){if(!frame&&visible&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}}
   function updateSpin(){spin.setAttribute('aria-pressed',String(!rotating));spin.setAttribute('aria-label',rotating?'Приостановить вращение бриллианта':'Включить вращение бриллианта');}
-  function resize(){const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);draw();wake();}
+  function resize(){const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;dpr=Math.min(devicePixelRatio||1,1.35);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);draw();wake();}
   new ResizeObserver(resize).observe(canvas);
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();if(frame){cancelAnimationFrame(frame);frame=0;}});
+  canvas.addEventListener('webglcontextrestored',()=>location.reload());
   spin.addEventListener('click',()=>{rotating=!rotating;target=null;updateSpin();wake();});
   const facets={
     product:{angle:.12,pitch:.39,text:'Ваш подход обретает структуру,<br>цену и понятное предложение.'},

@@ -49,3 +49,24 @@ summary{min-height:74px;font-size:16px}.more-work-links{gap:17px 30px}.more-work
 /* Keep functional hints readable even on the narrowest screens. */
 .master-caption{font-size:12px;line-height:1.6}.motion-studio .demo-bottom>span:last-child{font-size:12px}.diamond-controls>span{font-size:12px}
 @media(max-width:600px){.hero-flow{font-size:12px;gap:8px}.flow-track{width:18px}.master-caption{font-size:12px}.motion-studio .demo-bottom>span:last-child{font-size:12px}.diamond-controls>span{font-size:12px}.diamond-controls{gap:9px}}
+
+/* Project stories: the result is visible; the working story opens on request. */
+.case-eyebrow{display:block;color:var(--gold);font-size:12px;line-height:1.75;letter-spacing:.04em;margin-bottom:16px}
+.case-outcome{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:21px 0 23px;width:100%;margin-top:24px!important;display:flex;align-items:center;gap:22px;max-width:none!important}
+.project-copy .case-outcome strong{font-family:var(--display);font-size:38px;line-height:1.2;font-weight:400;letter-spacing:-.03em;white-space:nowrap;color:var(--gold)}
+.case-outcome span{font-size:14px;line-height:1.8;max-width:29ch}
+.case-story{width:100%;border:0;border-top:1px solid var(--line);margin-top:25px}
+.case-story summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:15px 0;font-size:15px;line-height:1.65;color:var(--gold);cursor:pointer;list-style:none}
+.case-story summary::-webkit-details-marker{display:none}
+.case-story .details-copy{padding:5px 0 23px;font-size:16px;line-height:1.85;max-width:66ch;color:var(--copy-color)}
+.case-story h4{font-size:12px;line-height:1.7;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:25px 0 12px}
+.case-story h4:first-child{margin-top:0}.case-story .details-copy p{margin:0}.case-story .details-copy p+p{margin-top:16px}.case-story .case-attribution{font-size:13px;color:var(--copy-secondary)}
+.case-story-featured{margin-top:32px}.case-story-featured summary{font-size:16px}.case-story-featured .case-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:none;padding-bottom:32px}.case-story-grid h4{margin-top:0}
+.client-quote{display:flex;gap:30px;padding:34px 40px 38px;margin-top:8px;background:linear-gradient(110deg,#d5bf8d0c,transparent 85%);border-left:1px solid #d5bf8d70}
+.quote-mark{font-family:var(--display);font-size:78px;line-height:1;color:var(--gold);opacity:.65}
+.client-quote blockquote{margin:0;font-family:var(--display);font-size:clamp(23px,2.1vw,30px);line-height:1.55;letter-spacing:-.015em;color:var(--text);text-wrap:balance}
+.client-quote figcaption{margin-top:23px}.client-quote figcaption strong{font-weight:600;font-size:14px}.client-quote figcaption span,.client-quote figcaption small{display:block;font-size:13px;line-height:1.85;color:var(--copy-secondary);margin-top:4px}.client-quote figcaption small{margin-top:10px;font-size:12px}
+.project-copy>.case-story+.text-link{margin-top:13px}.portfolio-projects{align-items:start}
+@media(max-width:1000px){.case-story-featured .case-story-grid{gap:28px;grid-template-columns:1fr 1fr}.case-story-grid>div:last-child{grid-column:1/-1;max-width:65ch}.case-outcome{align-items:flex-start;flex-direction:column;gap:9px}.case-outcome span{max-width:38ch}}
+@media(max-width:600px){.case-eyebrow{font-size:11px;margin-bottom:13px}.project-copy .case-outcome strong{font-size:35px}.case-outcome{flex-direction:row;align-items:center;gap:20px}.case-outcome span{font-size:13px;max-width:24ch}.case-story summary{font-size:14px;min-height:68px;gap:16px}.case-story .details-copy{font-size:16px;line-height:1.85}.case-story-featured .case-story-grid{grid-template-columns:1fr;gap:26px}.case-story-grid>div:last-child{grid-column:auto}.client-quote{gap:14px;padding:24px 18px 27px}.quote-mark{font-size:49px}.client-quote blockquote{font-size:22px;text-wrap:pretty}.client-quote blockquote br{display:none}.client-quote figcaption span{font-size:12px}.case-story-featured{margin-top:27px}}
+@media(max-width:360px){.case-outcome{flex-direction:column;align-items:start;gap:9px}.client-quote{padding-inline:13px;gap:9px}.client-quote blockquote{font-size:21px}}
