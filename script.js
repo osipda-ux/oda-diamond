@@ -50,7 +50,7 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     });
   }, { threshold: .12 });
-  document.querySelectorAll('.section-heading, .featured-work, .about-heading, .contact-section h2').forEach(element => observer.observe(element));
+  document.querySelectorAll('.section-heading, .featured-work, .portfolio-project, .about-heading, .contact-section h2').forEach(element => observer.observe(element));
   const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     navigation.querySelectorAll('a').forEach(link => {
@@ -265,7 +265,7 @@ document.querySelectorAll('details').forEach(details=>details.addEventListener('
 const journey=document.querySelector('.client-journey');
 if(journey){
   let lead='free',destination='dm';
-  const leadOptions={free:['Полезный материал','Чек-лист, практика или мини-урок: человек получает пользу и ближе знакомится с вашей работой.'],paid:['Небольшой платный продукт','Мини-курс, практикум или запись: человек пробует ваш подход в небольшом формате и может выбрать следующий шаг.']};
+  const leadOptions={free:['Полезный материал','Чек-лист, практика или мини-урок помогает познакомиться с вашим подходом на деле.'],paid:['Небольшой платный продукт','Мини-курс, практикум или запись: человек пробует ваш подход в небольшом формате и может выбрать следующий шаг.']};
   const updateJourney=()=>{
     const description=leadOptions[lead];
     journey.querySelector('.lead-heading').textContent=description[0];
