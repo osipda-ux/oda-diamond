@@ -58,7 +58,7 @@ if ('IntersectionObserver' in window) {
       else link.removeAttribute('aria-current');
     });
   }), {rootMargin:'-20% 0px -65% 0px',threshold:0});
-  document.querySelectorAll('#works, #content, #formats, #about').forEach(section => navObserver.observe(section));
+  document.querySelectorAll('#works, #content, #client-path, #formats, #about').forEach(section => navObserver.observe(section));
 }
 
 // The studio is an illustrative, local-only animation. It never publishes content.
