@@ -291,3 +291,11 @@ nav.visible{border-radius:0 0 26px 26px}
 @keyframes gleam{0%,100%{scale:1}50%{scale:1.45}}
 @keyframes breath{0%,100%{opacity:.55}50%{opacity:1}}
 @media(prefers-reduced-motion:no-preference){.sparkle .lightbox i{animation:gleam 4s ease-in-out infinite;transform-origin:0 0}.sparkle .lightbox i:nth-of-type(2){animation-delay:-2.3s}.sparkle .aura:before{animation:breath 5s ease-in-out infinite}}
+/* Soft falloff into the page, including when a filter creates a stacking context. */
+main{overflow-x:clip}
+.jewel{background:radial-gradient(ellipse at 50% 34%,#2c1e1188,transparent 65%)}
+.aura{isolation:isolate;background:radial-gradient(ellipse at 50% 57%,#362411,#0c0a08 71%);mask-image:radial-gradient(ellipse 52% 54%,#000 70%,transparent 100%)}
+.lightbox img{mask-image:radial-gradient(ellipse 50% 52%,black 65%,transparent 99%)}
+.aura svg{opacity:.74}
+@media(min-width:851px){#about .example{min-height:3.26em}}
+@media(max-width:670px){.gesture{flex-direction:column-reverse;align-items:flex-end;gap:4px}.gesture span{display:block;border:none;font-size:0;padding:0}.gesture span:after{content:'Листайте';font-size:12px}}

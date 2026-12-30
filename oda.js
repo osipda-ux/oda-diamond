@@ -153,7 +153,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)reel.pause(
 const jewel=one('.jewel'),examples=[
  [one('.example').textContent,one('.seeExample').textContent,0],
  ['Для Натальи я показал на первом экране, что предприниматель узнает о своём бизнесе за одну встречу.','Сайт Натальи Исаковой',2],
- ['Катерина вспоминает Москву. На несколько секунд мы покидаем студию и видим город её глазами.','Интервью с Катериной',1]
+ ['Катерина вспоминает Москву. На несколько секунд вместо окна видеосвязи мы видим город её глазами.','Интервью с Катериной',1]
 ];
 all('.facets button').forEach((tab,i)=>tab.onclick=()=>{
   jewel.dataset.choice=i;
