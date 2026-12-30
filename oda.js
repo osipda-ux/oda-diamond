@@ -14,9 +14,11 @@ topBar.addEventListener('focusout',e=>{if(e.relatedTarget&&!topBar.contains(e.re
 const anchors=all('nav a');
 function trackHeader(){
   topBar.classList.toggle('solid',scrollY>35);
-  const active=anchors.filter(a=>one(a.hash).getBoundingClientRect().top<=145).pop();
+  const sections=anchors.filter(a=>one(a.hash).getBoundingClientRect().top<=150);
+  const active=sections.find(a=>a.hash===location.hash && Math.abs(one(a.hash).getBoundingClientRect().top-one(sections[sections.length-1].hash).getBoundingClientRect().top)<5)||sections.pop();
   anchors.forEach(a=>a.classList.toggle('active',a===active));
 }
+addEventListener('hashchange',trackHeader);
 addEventListener('scroll',trackHeader,{passive:true});trackHeader();
 const strip=one('.track'),cards=all('article'),dots=all('[data-item]');
 const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
@@ -41,6 +43,7 @@ strip.addEventListener('keydown',e=>{
 const reel=one('video');
 all('[data-modal]').forEach(b=>b.onclick=()=>{
   const dialog=document.getElementById(b.dataset.modal);
+  dialog.querySelectorAll('img').forEach(img=>img.loading='eager');
   dialog.showModal();dialog.scrollTop=0;
   if(dialog.id==='reel')reel.play().catch(()=>{});
 });

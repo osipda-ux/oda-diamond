@@ -191,3 +191,13 @@ figure{display:block}figure img{margin-bottom:12px}figcaption{font-size:19px}
 @media(max-width:375px){.actions{gap:5vw}.actions .btn,.actions a:not(.btn){font-size:13px}.round{width:37px;height:37px}.arrows{gap:6px}#works .row h2{font-size:29px}.role{font-size:14px}.outline{padding-inline:12px}.bar{gap:6px}.cover{padding-top:82vw}.play{top:85vw;width:24vw}.light{height:112vw}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+/* Keep the play label clear of the name even on compact phones. */
+@media(max-width:670px){
+ h1{font-size:min(15.55vw,95px)}
+ .play{width:min(26vw,135px);top:clamp(345px,91vw,466px);right:-2.2%}
+ .play text{letter-spacing:2px}
+ .role{font-size:clamp(14px,4.07vw,21px)}
+}
+@media(max-width:375px){.play{top:88vw}}
+@media(max-width:359px){.actions{gap:4vw}.actions .btn{padding-inline:4.7vw}}
+dialog>img{aspect-ratio:16/9;object-fit:contain}
