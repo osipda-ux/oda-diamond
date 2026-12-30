@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111310">
+  <title>Как работает автопубликация · ОДА</title><meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="editorial.css?v=20261201-stories">
+  <script defer src="process.js"></script>
+  <style>:root{--bg:#0d0b09;--text:#fff5e7;--gold:#edc382} .header{background:#0d0b09f5}.header-inner{justify-content:space-between}.header-contact{border-radius:80px}.section{padding-block:52px}.header a:hover{color:#edc382}</style>
+</head><body id="top"><header class="header"><div class="header-inner wrap"><a class="brand" href="portfolio.html" aria-label="На главную ОДА">ода.</a><a class="button button-outline header-contact" href="portfolio.html#formats">← К форматам работы</a></div></header><main>    <section class="content-section section wrap" id="content" aria-labelledby="content-title">
+      <div class="section-heading"><h2 id="content-title">Как из одной записи<br> <em>получить серию публикаций</em></h2><p>От вашей записи — до публикации.<br> В нужном формате и в нужное время.</p></div>
+      <div class="content-layout">
+        <div class="content-copy">
+          <p class="large-copy">Ваши встречи, эфиры и идеи превращаю в <strong>видео, посты и обложки.</strong></p><p>Готовлю материалы и настраиваю их выход на выбранных площадках — с заголовками, описаниями и ссылками.</p>
+          <ul class="deliverables"><li><span>Видео и короткие ролики</span><small>Из эфиров, интервью и встреч</small></li><li><span>Тексты, посты и обложки</span><small>В вашем голосе и под формат площадки</small></li><li><span>Публикации по расписанию</span><small>С заголовками, описаниями и ссылками</small></li></ul>
+          <p><strong>Темы, стиль и правила согласуем один раз.</strong> Дальше публикации выходят автоматически. При желании каждый материал проходит ваше одобрение.</p>
+          <a class="button button-outline" href="https://t.me/osipda" data-intent="автоматизацию контента">Обсудить автоматизацию</a>
+        </div>
+        <div class="content-demo motion-studio" data-scene="source" aria-label="Как одна запись превращается в контент и расписание">
+          <div class="studio-header"><h3>Один разговор.<br> Целая история.</h3><button class="play-demo" type="button" aria-label="Воспроизвести анимацию процесса" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path class="play-glyph" d="m6 3 9 6-9 6V3Z" fill="currentColor"/><path class="pause-glyph" d="M5 3h3v12H5zM11 3h3v12h-3z" fill="currentColor"/></svg><span>Смотреть процесс</span></button></div>
+          <div class="scene-controls" role="tablist" aria-label="Этапы подготовки контента"><button id="scene-source" role="tab" type="button" data-scene-tab="source" aria-selected="true" aria-controls="motion-stage"><span>Запись</span><i aria-hidden="true"></i></button><button id="scene-materials" role="tab" type="button" data-scene-tab="materials" aria-selected="false" aria-controls="motion-stage" tabindex="-1"><span>Материалы</span><i aria-hidden="true"></i></button><button id="scene-schedule" role="tab" type="button" data-scene-tab="schedule" aria-selected="false" aria-controls="motion-stage" tabindex="-1"><span>Расписание</span><i aria-hidden="true"></i></button></div>
+          <div class="motion-stage" id="motion-stage" role="tabpanel" aria-labelledby="scene-source" tabindex="0">
+            <div class="stage-halo" aria-hidden="true"></div>
+            <div class="source-scene scene-layer" aria-hidden="false">
+              <div class="master-recording"><div class="master-image"><img src="assets/dmitry.jpg" alt="Дмитрий Осипов — пример исходной записи" width="1254" height="1254"><div class="master-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="master-duration">12:48</span></div><div class="master-caption"><span>Ваша встреча или эфир</span><span>Исходная запись</span></div></div>
+              <p class="source-meaning">Вы делитесь опытом.<br> <span>В нём уже есть будущий контент.</span></p>
+            </div>
+            <div class="materials-scene scene-layer" aria-hidden="true" inert>
+              <div class="material-cards">
+                <button class="material-card material-video" type="button" data-format="video" aria-pressed="true" aria-label="Посмотреть формат: видео"><span class="material-face video-face"><img src="assets/dmitry.jpg" alt="" width="1254" height="1254"><span class="video-subtitle">Ваша сильная<br> сторона</span><span class="mini-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16"><path d="m5 3 8 5-8 5V3Z" fill="currentColor"/></svg></span></span><span class="material-label">Видео<span>Фрагмент с субтитрами</span></span></button>
+                <button class="material-card material-post" type="button" data-format="post" aria-pressed="false" aria-label="Посмотреть формат: пост"><span class="material-face post-face"><span class="post-author"><span class="post-avatar">о.</span>Ваш голос</span><span class="post-headline">За чем<br> к вам<br> приходят?</span><span class="post-rule" aria-hidden="true"></span><span class="post-copy-line" aria-hidden="true"></span><span class="post-copy-line short" aria-hidden="true"></span></span><span class="material-label">Пост<span>Главная мысль записи</span></span></button>
+                <button class="material-card material-cover" type="button" data-format="cover" aria-pressed="false" aria-label="Посмотреть формат: обложка"><span class="material-face cover-face"><span class="cover-mark">ода.</span><span class="cover-title">Ваша<br> сильная<br> сторона.</span><span class="cover-rule" aria-hidden="true"></span></span><span class="material-label">Обложка<span>В вашем стиле</span></span></button>
+              </div><p class="materials-meaning">Одна мысль получает разные формы.</p>
+            </div>
+            <div class="calendar-scene scene-layer" aria-hidden="true" inert>
+              <div class="calendar-head"><span>План публикаций</span><span class="calendar-platform">Telegram</span></div>
+              <div class="calendar-row" data-format-row="video"><time>10:00</time><span class="calendar-thumb video-thumb"><img src="assets/dmitry.jpg" alt="" width="1254" height="1254"></span><span class="calendar-copy"><strong>Короткое видео</strong><small>Субтитры · описание · обложка</small></span><svg class="calendar-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
+              <div class="calendar-row" data-format-row="post"><time>10:00</time><span class="calendar-thumb post-thumb" aria-hidden="true"><i></i><i></i><i></i></span><span class="calendar-copy"><strong>Пост</strong><small>Текст · ссылки · изображение</small></span><svg class="calendar-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
+              <div class="calendar-row" data-format-row="cover"><time>10:00</time><span class="calendar-thumb cover-thumb" aria-hidden="true">о.</span><span class="calendar-copy"><strong>Обложка</strong><small>С заголовком материала</small></span><svg class="calendar-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
+              <p class="calendar-meaning">Всё на своих местах.<br> <span>И выйдет в согласованное время.</span></p>
+            </div>
+            <div class="flight-layer" aria-hidden="true"></div>
+          </div>
+          <div class="studio-caption"><span class="scene-title">Сначала — ваш опыт.</span><p class="scene-description">Запись встречи, интервью или эфира становится основой материалов.</p></div>
+          <div class="schedule"><label for="publish-time">Время публикации<input id="publish-time" type="time" value="10:00" required></label><div class="platform-picker" aria-label="Площадка для примера"><button type="button" class="platform selected" aria-pressed="true" data-platform="Telegram">Telegram</button><button type="button" class="platform" aria-pressed="false" data-platform="MAX">MAX</button><button type="button" class="platform" aria-pressed="false" data-platform="YouTube">YouTube</button><button type="button" class="platform" aria-pressed="false" data-platform="Rutube">Rutube</button></div></div>
+          <div class="demo-bottom"><span class="demo-status" role="status" aria-live="polite">Пример сценария · Telegram · 10:00</span><span>Демо, без публикации</span></div>
+        </div>
+      </div>
+</section>
+    <section class="client-path-section section wrap" id="client-path" aria-labelledby="client-path-title">
+      <div class="section-heading"><h2 id="client-path-title">От знакомства в соцсетях<br> <em>к записи на встречу.</em></h2><p>Чтобы к первой встрече<br> ваш подход уже был знаком.</p></div>
+      <div class="client-path-intro"><p class="intro-lead"><strong>Знакомство начинается до первой встречи.</strong> Контент помогает понять вашу работу. Бесплатный материал или платный мини-продукт даёт возможность попробовать ваш подход.</p><p>Настраиваю путь из соцсетей к записи на разбор или консультацию. <strong>Заявка приходит в личные сообщения или CRM</strong> — с контактами, запросом и источником перехода.</p></div>
+      <div class="client-journey" aria-label="Пример пути клиента из соцсетей">
+        <div class="journey-steps"><article class="journey-step"><span class="journey-index">Знакомство</span><h3>Контент,<br> который объясняет</h3><p>Видео и посты показывают ваш подход, отвечают на вопросы и помогают человеку узнать свою задачу.</p></article><div class="journey-connection" aria-hidden="true"><i></i></div><article class="journey-step"><span class="journey-index">Первый шаг</span><h3 class="lead-heading">Полезный материал</h3><p class="lead-description">Чек-лист, практика или мини-урок: человек получает пользу и ближе знакомится с вашей работой.</p><div class="lead-picker" aria-label="Вариант первого шага"><button type="button" data-lead="free" aria-pressed="true">Бесплатный</button><button type="button" data-lead="paid" aria-pressed="false">Мини-продукт</button></div></article><div class="journey-connection" aria-hidden="true"><i></i></div><article class="journey-step"><span class="journey-index">Обращение</span><h3>Заявка на разбор<br> или консультацию</h3><p>Человек уже знает, с кем будет работать и зачем идёт на встречу. Его запрос приходит в удобный вам канал.</p></article></div>
+        <div class="journey-delivery"><div class="lead-packet"><svg width="23" height="25" viewBox="0 0 24 26" fill="none" aria-hidden="true"><path d="M5 2h10l4 4v18H5V2Z"/><path d="M15 2v5h4M8 12h8M8 16h8M8 20h5"/></svg><span><strong>Новая заявка</strong><small>Контакт · запрос · источник</small></span></div><div class="delivery-track" aria-hidden="true"><i></i></div><div class="destination" aria-label="Куда поступают заявки"><button type="button" data-destination="dm" aria-pressed="true">В личные сообщения</button><button type="button" data-destination="crm" aria-pressed="false">В CRM</button></div></div>
+        <p class="journey-result" role="status" aria-live="polite">Пример: полезный материал → заявка в личные сообщения.</p>
+      </div>
+      <div class="client-path-bottom"><p><strong>К вам приходят с пониманием, зачем нужна встреча.</strong><br> А вы получаете запрос человека, а не только его контакт.</p><a class="button button-outline" href="https://t.me/osipda" data-intent="путь клиента из соцсетей: контент, лид-магнит и заявки в личные сообщения или CRM">Обсудить путь клиента</a></div>
+    </section></main></body></html>
