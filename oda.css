@@ -201,3 +201,5 @@ figure{display:block}figure img{margin-bottom:12px}figcaption{font-size:19px}
 @media(max-width:375px){.play{top:88vw}}
 @media(max-width:359px){.actions{gap:4vw}.actions .btn{padding-inline:4.7vw}}
 dialog>img{aspect-ratio:16/9;object-fit:contain}
+.offer .link svg{width:14px;height:14px}
+@media(max-width:670px){.gem canvas{width:96%;margin-inline:auto}}
