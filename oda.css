@@ -414,3 +414,12 @@ main{overflow-x:clip}
  #works .track:has(article:nth-child(2).front:last-child){transform:translateX(5%)}
 }
 @media(max-width:370px){.categories button{font-size:12px;padding-inline:8px}.fragment button{padding-inline:4px;font-size:12px}.shift strong{font-size:16px}}
+.shot.practicum{background:#0b0e18}
+.shot.practicum img,.track article button:hover .shot.practicum img{object-fit:contain;transform:scale(.94);border-radius:16px}
+@media(max-width:670px){
+ .feature .shot{margin-top:54px}
+ .feature form{top:6px;z-index:6}
+ .feature .close{top:0;right:9px}
+ .feature:before{content:'ОДА  /  ИЗБРАННЫЕ ПРОЕКТЫ';position:absolute;top:17px;left:18px;color:var(--gold);font-size:10px;letter-spacing:.11em}
+ .feature .description h2{padding-right:0}
+}
