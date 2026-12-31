@@ -341,3 +341,12 @@ main{overflow-x:clip}
 .jewel:has(.diamond-spin[aria-pressed=true]) .energy,.jewel:has(.diamond-spin[aria-pressed=true]) .soundlines i{animation-play-state:paused}
 .jewel .diamond-spin[aria-pressed=false] path:first-child,.jewel .diamond-spin[aria-pressed=true] path+path{display:none}
 #about .story>.link{margin-top:19px}
+@media(min-width:851px){#about h2{font-size:clamp(29px,3.8vw,63px)}#about h2 em{font-size:.96em}}
+.clips span:last-child{background:radial-gradient(ellipse at 60% 48%,#694f32 0,#452719 28%,#20150c 80%)}
+.clips span:last-child img{width:63%;height:auto;aspect-ratio:1;border-radius:50%;margin:36% auto 0;border:1px solid #e8c591;mask-image:none;box-shadow:0 0 15px #e6ac632b}
+.clips span:last-child b{left:16%;right:5%;bottom:12%}
+.clips span:nth-child(2) img{object-position:68% 50%}
+.clips i{top:29%}
+#about .answers .link{border-radius:1px}
+.jewel{scroll-margin-top:28px}
+#about .answers p{hyphens:none}
