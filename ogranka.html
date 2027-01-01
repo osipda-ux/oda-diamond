@@ -33,6 +33,113 @@
 .shot.motion-site.practicum {background:#101015}
 .shot.motion-site.kontinuum {background:#08150f}
 .shot.vybor img,.track article button:hover .shot.vybor img{object-fit:contain;object-position:center}
+/* Each control keeps its intrinsic width. The copy may wrap beside it. */
+#contact .contact>div{min-width:0;flex:1 1 0%}
+#contact .btn{flex:0 0 auto;min-width:max-content;gap:.55em;padding-inline:clamp(20px,2.1vw,34px)}
+@media(min-width:671px) and (max-width:980px){
+ #contact .contact{border-radius:38px;gap:22px}
+ #contact .contact>svg{display:none}
+}
+@media(max-width:670px){
+ #contact .contact>div{flex:auto}
+ #contact .btn{width:100%;min-width:0;white-space:normal;text-align:center;padding:13px 10px;line-height:1.35}
+}
+@media(max-width:365px){
+ #contact .contact{padding:20px 16px}
+ #contact .btn{font-size:14px;gap:6px}
+}
+.hero .intro{position:static}
+.film-trigger{
+ --disc:clamp(48px,4.35vw,68px);
+ position:absolute;left:72.4%;bottom:11%;translate:-50% 0;
+ display:inline-flex;align-items:center;gap:clamp(12px,1.05vw,17px);
+ padding:9px clamp(19px,1.9vw,30px) 9px 9px;
+ border:1px solid #edcd9c65;border-radius:100px;
+ background:linear-gradient(112deg,#5839168a,#140f0bdd 57%,#261c12a1);
+ box-shadow:inset 0 1px 0 #fff7db0c,0 8px 36px #0e080633;
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ color:var(--ink);white-space:nowrap;pointer-events:auto;
+ text-align:left;transition:background-color .35s,border-color .35s,box-shadow .45s;
+}
+.film-mark{width:var(--disc);height:var(--disc);display:grid;place-items:center;position:relative;flex:none;border-radius:50%;
+ background:linear-gradient(133deg,#fff1ce,#f3cf96 49%,#d1a063);
+ box-shadow:0 0 22px #ffc4723d,inset 0 1px 1px #fff5da;transition:box-shadow .4s}
+.film-mark svg{width:42%;height:42%;margin-left:4%;fill:#291909}
+.film-mark:after{content:'';position:absolute;inset:-5px;border:1px solid #ffdc9b3b;border-radius:50%}
+.film-mark:before{content:'';position:absolute;inset:-5px;border-radius:50%;
+ background:radial-gradient(circle at 50% 2.8px,#fffce7 0 1.65px,#ffca72b8 2px,transparent 6px);
+ filter:drop-shadow(0 0 4px #ffbd5b);transform:rotate(42deg)}
+.film-label{display:flex;flex-direction:column;gap:4px;line-height:1.25}
+.film-label b{font-size:clamp(16px,1.3vw,21px);font-weight:600;letter-spacing:-.02em}
+.film-label small{color:#f5d6a5;font-size:clamp(12px,.99vw,15px);font-weight:500;letter-spacing:0}
+.film-label time{font-variant-numeric:tabular-nums}
+.film-label .compact{display:none}
+@media(min-width:671px) and (max-width:1050px){
+ .film-trigger{left:74%;bottom:12%;gap:11px;padding-right:17px}
+}
+@media(min-width:671px) and (max-width:800px){
+ .film-trigger{left:76%;bottom:13%;--disc:43px;gap:10px;padding-right:14px}
+ .film-label small{font-size:11.5px}
+}
+@media(max-width:670px){
+ .film-heading{display:flex;align-items:center;justify-content:space-between}
+ .film-trigger{
+  --disc:clamp(45px,13.2vw,66px);
+  position:relative;inset:auto;translate:none;flex-direction:column;
+  gap:11px;border:0;background:none;box-shadow:none;padding:7px 0 0;
+  min-width:clamp(73px,24vw,114px);
+  backdrop-filter:none;-webkit-backdrop-filter:none;text-align:center;border-radius:18px
+ }
+ .film-label b,.film-label .detail{display:none}
+ .film-label .compact{display:inline}
+ .film-label small{font-size:clamp(12px,3.3vw,16px);font-weight:600;color:#ffe5bd;text-shadow:0 1px 5px #000}
+}
+@media(prefers-reduced-motion:no-preference){
+ .film-mark:before{animation:oda-orbit 5s cubic-bezier(.44,.16,.46,.91) .45s 2}
+ @keyframes oda-orbit{from{transform:rotate(42deg)}to{transform:rotate(402deg)}}
+}
+@media(hover:hover){
+ .film-trigger:hover .film-mark,.film-trigger:focus-visible .film-mark{box-shadow:0 0 27px #fbc26785,inset 0 1px 1px #fff5da}
+ .film-trigger:hover{border-color:#f6d29b;color:#fff4de}
+}
+/* Suslov — a muted crop in the gallery, the full vertical film in the dialog. */
+#project-suslov .is-suslov{background:linear-gradient(120deg,#0b1429,#374365)}
+#project-suslov .shot video{inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 36%)}
+#project-suslov .coverType{z-index:2}
+#project-suslov .coverType em{display:flex;align-items:center;gap:1.75cqw;font:600 clamp(12px,3cqw,20px)/1.25 Manrope,sans-serif;letter-spacing:0}
+#project-suslov .coverType em:before{content:'';width:1.65em;height:1.65em;border-radius:50%;background:#ffdfaa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6L18 12L9 18Z' fill='%23111c32'/%3E%3C/svg%3E") center/95% no-repeat}
+#case14{width:min(930px,94vw);max-height:92svh;background:linear-gradient(110deg,#161821,#13100d 78%)}
+#case14 .suslov-layout{display:grid;grid-template-columns:min(39%,43svh) minmax(0,1fr);align-items:center;gap:clamp(22px,3vw,42px);padding:24px}
+#case14 .description{padding:30px 12px 22px 0}
+#case14 .description h2{margin-bottom:16px}
+#case14 .description p{font-size:clamp(16px,1.2vw,18px)}
+#case14 .description .btn{max-width:100%;white-space:normal}
+#case14 .suslov-film{width:100%;aspect-ratio:9/16;position:relative;overflow:hidden;border-radius:17px;background:#070810}
+#case14 video{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
+#case14 .film-start{display:flex;align-items:center;justify-content:center;position:absolute;inset:0;padding:0 0 9%;background:linear-gradient(0deg,#06061a25,transparent 55%);color:var(--ink)}
+#case14 .film-start[hidden]{display:none}
+#case14 .film-start span{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;font:600 15px/1.5 Manrope,sans-serif;border:1px solid #e8c990b8;border-radius:40px;box-shadow:0 4px 20px #0003;background:#0d0e1cea}
+#case14 .film-start span:before{content:'';border-block:7px solid transparent;border-left:11px solid #f5d399}
+#case14 .film-start:focus-visible{outline-offset:-5px}
+#case14 .film-start:hover span{border-color:var(--gold);color:var(--gold)}
+#case14 .film-error{position:absolute;inset:42% 5% auto;border-radius:12px;background:#15120f;padding:12px;text-align:center;color:var(--gold)}
+#case14 form{z-index:8}
+@media(max-width:760px){
+ #case14{width:min(94vw,490px)}
+ #case14:before{content:'ВИДЕОВИЗИТКА   /   ИЛЬЯ СУСЛОВ';position:absolute;top:20px;left:17px;font-size:clamp(10px,2.7vw,12px);letter-spacing:.07em;color:var(--gold)}
+ #case14 .close{top:0;right:9px}
+ #case14 form{top:6px}
+ #case14 .suslov-layout{display:block;padding:56px 16px 23px}
+ #case14 .suslov-film{width:min(100%,36svh);margin:auto}
+ #case14 .description{padding:20px 2px 0}
+ #case14 .description h2{font-size:28px;padding:0}
+ #case14 .description .btn{width:100%;padding-inline:10px}
+ #case14 .optionLink{padding:12px;flex-wrap:wrap}
+}
+@media(max-height:500px){
+ #case14 .suslov-film{width:min(100%,42svh)}
+ #case14 .film-start span{padding:9px 13px;font-size:12px}
+}
 </style></head><body id="top">
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar">
@@ -45,16 +152,17 @@
 <section class="hero"><div class="wrap cover">
 <div class="light"><img class="portrait" src="assets/dmitry.jpg" width="1254" height="1254" alt="Дмитрий Осипов" fetchpriority="high"></div>
 <div class="intro">
-<h1>Дмитрий <span>Осипов</span></h1>
+<div class="film-heading"><h1>Дмитрий <span>Осипов</span></h1>
+<button type="button" class="film-trigger" data-modal="reel" aria-haspopup="dialog" aria-controls="reel" aria-label="Смотреть видео обо мне и проектах. Продолжительность — 1 минута">
+  <span class="film-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.8c0-1.42 1.55-2.27 2.76-1.52L21 10.48a1.78 1.78 0 0 1 0 3.04l-13.24 8.2A1.8 1.8 0 0 1 5 20.2Z"/></svg></span>
+  <span class="film-label" aria-hidden="true"><b>Смотреть видео</b><small><span class="detail">Обо мне и проектах</span><span class="compact">Видео</span> · <time datetime="PT1M">1:00</time></small></span>
+</button>
+</div>
 <p class="role">Продюсер экспертов, основатель «ОДА»</p>
 <p class="lead">Помогаю превратить ваш опыт в <strong>авторский продукт</strong> и определить его цену. Создаю сайты, снимаю подкасты и выстраиваю продажи.</p>
 <div class="actions"><a class="btn" href="https://t.me/osipda?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B8%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BE%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B5." target="_blank" rel="noopener">Обсудить проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#works">Мои работы <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M5 15l7 7 7-7"/></svg></a></div><p class="meeting-note">Первая встреча в Zoom · <strong>40 минут бесплатно</strong></p>
 </div>
-<button class="play" data-modal="reel" aria-label="Смотреть видео об огранке. Продолжительность — 1 минута" aria-haspopup="dialog">
-<svg aria-hidden="true" viewBox="0 0 160 160"><defs><path id="curve" d="M15 80a65 65 0 0 1 130 0"/></defs>
-<text><textPath href="#curve" startOffset="50%" text-anchor="middle">СМОТРЕТЬ ВИДЕО</textPath></text>
-<path d="M15 80a65 65 0 0 0 130 0" fill="none" stroke="#dcaf7055"/>
-<circle cx="80" cy="80" r="39" fill="#130d09aa" stroke="#f8cf95" stroke-width="1.25"/><path d="M74 68v24l18-12z" fill="#ffeed2"/></svg><span aria-hidden="true">1:00</span></button>
+
 </div></section>
 <section class="block" id="works"><div class="wrap">
 <div class="row"><h2>Избранные проекты</h2><div class="gesture"><span>Листайте карточки</span><b class="position">01 / 15</b></div></div><div class="categories" role="group" aria-label="Проекты по направлениям"><button data-group="all" aria-pressed="true">Все</button><button data-group="producer" aria-pressed="false">Продюсирование</button><button data-group="sites" aria-pressed="false">Сайты</button><button data-group="video" aria-pressed="false">Видео</button><button data-group="events" aria-pressed="false">События</button></div><div class="showcase">
@@ -72,7 +180,7 @@
 <article data-type="sites video" id="project-natalia-site"><button data-modal="case2" aria-haspopup="dialog" aria-label="Смотреть проект Наталья Исакова"><span class="shot natalia-site"><img width="1280" height="720" src="assets/natalia-site.jpg" alt="" loading="lazy"></span><span class="caption"><span class="caseTitle">Наталья Исакова</span><span class="link">Смотреть проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span></button><p><strong>Сайт бизнес-консультанта за семь дней.</strong> Видео о карьере и личном опыте для YouTube.</p></article>
 <article data-type="video" id="project-katerina"><button data-modal="case13" aria-haspopup="dialog"><span class="shot edition is-katerina" aria-hidden="true"><img src="oda-katerina.jpg" alt="" loading="lazy" draggable="false"><span class="coverType"><small>Тизер интервью</small><strong>История<br>Катерины</strong><em>«Душа к душе»</em></span></span><span class="caption"><span class="caseTitle">Катерина</span></span></button><p>Тизер для «Душа к душе». За 19 секунд зритель знакомится с героиней и главным вопросом выпуска.</p></article>
 <article data-type="sites video" id="project-kalinova"><button data-modal="case3" aria-haspopup="dialog" aria-label="Смотреть проект Анастасия Калинова"><span class="shot kalinova"><img width="1280" height="720" src="oda-kalinova.jpg" alt="" loading="lazy"></span><span class="caption"><span class="caseTitle">Анастасия Калинова</span><span class="link">Смотреть проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span></button><p>Два выпуска на YouTube, короткие версии, субтитры и обложки. Интерактивные упражнения на сайте.</p></article>
-<article data-type="video" id="project-suslov"><button data-modal="case14" aria-haspopup="dialog"><span class="shot edition is-suslov" aria-hidden="true"><img src="oda-suslov.jpg" alt="" loading="lazy" draggable="false"><span class="coverType"><small>Самопрезентация</small><strong>Илья<br>Суслов</strong><em>«Тело говорит»</em></span></span><span class="caption"><span class="caseTitle">Илья Суслов</span></span></button><p>Видеовизитка психолога проекта «Тело говорит». Короткий рассказ от первого лица с титрами и финальным приглашением.</p></article>
+<article data-type="video" id="project-suslov"><button data-modal="case14" aria-haspopup="dialog"><span class="shot edition is-suslov" aria-hidden="true"><img src="oda-suslov.jpg" alt="" loading="lazy" draggable="false"><span class="coverType"><small>Тело говорит</small><strong>Илья<br>Суслов</strong><em>Видео · 0:45</em></span></span><span class="caption"><span class="caseTitle">Илья Суслов</span></span></button><p>Видеовизитка психолога проекта «Тело говорит». Короткий рассказ от первого лица с титрами и финальным приглашением.</p></article>
 <article data-type="sites video" id="project-tver"><button data-modal="case5" aria-haspopup="dialog" aria-label="Смотреть проект «Энергоремонт»"><span class="shot tver"><img width="1280" height="720" src="oda-tver.jpg" alt="" loading="lazy"></span><span class="caption"><span class="caseTitle">«Энергоремонт»</span><span class="link">Смотреть проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span></button><p>Сайт, презентация и видеообзор производства в Твери для потенциальных покупателей.</p></article>
 </div>
 <div class="caseInfo"><div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div><button class="link readCase" data-modal="case6" aria-haspopup="dialog">Смотреть проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></div><div class="under"><div class="markers" role="group" aria-label="Выбор проекта"></div><input class="project-range" type="range" min="1" max="15" value="1" aria-label="Номер проекта"><div class="work-actions"><button type="button" class="watch-link" aria-haspopup="dialog" data-modal="reel" data-seek="7.2"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.7 Q4 1.5 5.2 2.2 L13 7.3 Q14 8 13 8.7 L5.2 13.8 Q4 14.5 4 13.3Z" fill="currentColor"/></svg>Эксперты в кадре</button><button class="link" aria-haspopup="dialog" data-modal="archive">Все 15 проектов <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></div>
@@ -176,7 +284,16 @@
 <dialog id="case11" class="feature" aria-label="«Цельные выходные»"><form method="dialog"><button class="close" aria-label="Закрыть"></button></form><span class="shot screen-shot rybinsk"><img src="assets/rybinsk-site.jpg" alt="" loading="lazy" draggable="false"></span><div class="description"><h2>«Цельные выходные»</h2><p>Участнику предстояло выбрать, как провести три дня. Я собрал на сайте <strong>программу по дням</strong> и познакомил гостей с пятью экспертами.</p><p>Стрельба из лука, бассейн, сауна и дискуссии с экспертами. Рядом с программой разместил условия участия и кнопку бронирования.</p><button class="optionLink" data-option="event"><span><small>Что входит в услугу</small>Промо-кит события</span><span>90 000 ₽</span></button><a class="btn" href="https://t.me/osipda?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B8%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B." target="_blank" rel="noopener">Обсудить мой проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog>
 <dialog id="case12" class="feature" aria-label="Вадим Тарасов"><form method="dialog"><button class="close" aria-label="Закрыть"></button></form><span class="shot screen-shot vadim"><img src="oda-vadim.jpg" alt="" loading="lazy" draggable="false"></span><div class="description"><h2>Вадим Тарасов</h2><p>Я вынес на первый экран тему мастер-класса Вадима <strong>«Причина боли — не там, где болит»</strong>. Рядом поставил дату, время, адрес и стоимость участия.</p><p>На странице можно познакомиться с ведущим, изучить программу и перейти к Вадиму в Telegram для записи.</p><button class="optionLink" data-option="start"><span><small>Что входит в услугу</small>ОДА-Старт</span><span>от 50 000 ₽</span></button><a class="btn" href="https://t.me/osipda?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%83%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0." target="_blank" rel="noopener">Обсудить мой проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog>
 <dialog id="case13" class="feature" aria-label="Катерина"><form method="dialog"><button class="close" aria-label="Закрыть"></button></form><span class="shot edition is-katerina" aria-hidden="true"><img src="oda-katerina.jpg" alt="" loading="lazy" draggable="false"><span class="coverType"><small>Тизер интервью</small><strong>История<br>Катерины</strong><em>«Душа к душе»</em></span></span><div class="description"><h2>Катерина</h2><p>В интервью Катерина вспоминает, как хотела дойти до дивана в коридоре. Вокруг этой детали я собрал <strong>19-секундный тизер</strong>.</p><p>Слова героини подсказали, что показать в кадре. На несколько секунд мы видим коридор её глазами, затем возвращаемся к разговору.</p><div class="links"><a class="link" href="https://youtu.be/5csGcE_hhiU" target="_blank" rel="noopener">Интервью с Катериной <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><button class="optionLink" data-option="videos"><span><small>Что входит в услугу</small>Контент и публикации</span><span>от 50 000 ₽/мес.</span></button><a class="btn" href="https://t.me/osipda?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%82%D0%B8%D0%B7%D0%B5%D1%80%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D1%8C%D1%8E." target="_blank" rel="noopener">Обсудить мой проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog>
-<dialog id="case14" class="feature" aria-label="Илья Суслов"><form method="dialog"><button class="close" aria-label="Закрыть"></button></form><span class="shot edition is-suslov" aria-hidden="true"><img src="oda-suslov.jpg" alt="" loading="lazy" draggable="false"><span class="coverType"><small>Самопрезентация</small><strong>Илья<br>Суслов</strong><em>«Тело говорит»</em></span></span><div class="description"><h2>Илья Суслов</h2><p>Как представить эксперта за <strong>45 секунд</strong>? В начале Илья говорит о своей работе, затем рассказывает об участии в проекте «Тело говорит».</p><p>Я собрал рассказ из съёмочного материала, обработал голос, выделил важные реплики в субтитрах и добавил финальный кадр с приглашением на консультацию.</p><button class="optionLink" data-option="videos"><span><small>Что входит в услугу</small>Контент и публикации</span><span>от 50 000 ₽/мес.</span></button><a class="btn" href="https://t.me/osipda?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D1%83%D1%8E%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83." target="_blank" rel="noopener">Обсудить мой проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog>
+<dialog id="case14" class="feature" aria-label="Илья Суслов"><form method="dialog"><button class="close" aria-label="Закрыть"></button></form><div class="suslov-layout">
+<div class="suslov-film">
+  <video id="ilya-film" controls playsinline preload="none" width="720" height="1280" poster="oda-suslov-still.jpg" src="oda-suslov-film.mp4" aria-label="Видеовизитка Ильи Суслова для проекта «Тело говорит» с субтитрами"></video>
+  <button type="button" class="film-start" hidden aria-controls="ilya-film" aria-label="Смотреть видео Ильи Суслова, 45 секунд"><span>Смотреть · 0:45</span></button>
+  <a hidden class="film-error" href="oda-suslov-film.mp4" target="_blank" rel="noopener">Открыть видео отдельно ↗</a>
+</div>
+<div class="description"><h2>Илья Суслов</h2>
+<p>«Меня называют волшебником». С этой фразы начинается <strong>45-секундная видеовизитка</strong> медицинского психолога Ильи Суслова.</p>
+<p>Я смонтировал его рассказ о работе с участниками проекта «Тело говорит», обработал звук и добавил субтитры. В финале зритель видит приглашение на консультацию.</p>
+<button class="optionLink" data-option="videos"><span><small>Что входит в услугу</small>Контент и публикации</span><span>от 50 000 ₽/мес.</span></button><a class="btn" href="https://t.me/osipda?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D1%83%D1%8E%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83." target="_blank" rel="noopener">Обсудить мой проект <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></dialog>
 <dialog id="archive" aria-label="Все 15 проектов"><form method="dialog"><button class="close" aria-label="Закрыть"></button></form><div class="description"><h2>Все 15 проектов</h2><div class="shelf"><button type="button" class="pick" data-project="case6"><img loading="lazy" src="oda-case-guzel.jpg" alt=""><span>Гузель Шакирова</span></button><button type="button" class="pick" data-project="case0"><img loading="lazy" src="assets/alla-site.jpg" alt=""><span>Алла Кондратьева</span></button><button type="button" class="pick" data-project="case10"><img loading="lazy" src="oda-vybor-full.jpg" alt=""><span>«ВыБор»</span></button><button type="button" class="pick" data-project="case8"><img loading="lazy" src="oda-practicum.jpg" alt=""><span>«Пересборка»</span></button><button type="button" class="pick" data-project="case7"><img loading="lazy" src="oda-case-alexey.jpg" alt=""><span>Алексей Криванков</span></button><button type="button" class="pick" data-project="case11"><img loading="lazy" src="assets/rybinsk-site.jpg" alt=""><span>«Цельные выходные»</span></button><button type="button" class="pick" data-project="case1"><img loading="lazy" src="oda-moscow.jpg" alt=""><span>«Душа к душе»</span></button><button type="button" class="pick" data-project="case9"><img loading="lazy" src="oda-ivelena.jpg" alt=""><span>Ивелена</span></button><button type="button" class="pick" data-project="case4"><img loading="lazy" src="assets/kontinuum.jpg" alt=""><span>«Континуум»</span></button><button type="button" class="pick" data-project="case12"><img loading="lazy" src="oda-vadim.jpg" alt=""><span>Вадим Тарасов</span></button><button type="button" class="pick" data-project="case2"><img loading="lazy" src="oda-isakova.jpg" alt=""><span>Наталья Исакова</span></button><button type="button" class="pick" data-project="case13"><img loading="lazy" src="oda-katerina.jpg" alt=""><span>Катерина</span></button><button type="button" class="pick" data-project="case3"><img loading="lazy" src="oda-kalinova.jpg" alt=""><span>Анастасия Калинова</span></button><button type="button" class="pick" data-project="case14"><img loading="lazy" src="oda-suslov.jpg" alt=""><span>Илья Суслов</span></button><button type="button" class="pick" data-project="case5"><img loading="lazy" src="oda-tver.jpg" alt=""><span>«Энергоремонт»</span></button></div></div></dialog>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
@@ -235,7 +352,7 @@ io.observe(grid);
 </script><script>
 document.addEventListener('DOMContentLoaded',()=>{
  const pref=matchMedia('(prefers-reduced-motion: reduce)');
- const clips={vybor:'vybor',rybinsk:'weekend',practicum:'practicum',kontinuum:'kontinuum'};
+ const clips={'is-suslov':'suslov',vybor:'vybor',rybinsk:'weekend',practicum:'practicum',kontinuum:'kontinuum'};
  if(navigator.connection?.saveData)return;
  const page=document.querySelector('#case4>img');
  if(page){
@@ -253,7 +370,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    player.setAttribute('aria-hidden','true');player.tabIndex=-1;
    player.addEventListener('playing',()=>node.classList.add('ready'));
    player.addEventListener('error',()=>node.classList.remove('ready'));
-   player.src='oda-motion-'+clips[name]+'.mp4';
+   player.src=name==='is-suslov'?'oda-suslov-teaser.mp4':'oda-motion-'+clips[name]+'.mp4';
    node.classList.add('motion-site');node.append(player);
    playing.set(node,player);
    return player;
@@ -290,4 +407,24 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('visibilitychange',sync);pref.addEventListener('change',sync);
  schedule();
 });
+</script><script>(()=>{
+ const dlg=document.getElementById('case14'),video=dlg.querySelector('#ilya-film');
+ const start=dlg.querySelector('.film-start'),link=dlg.querySelector('.film-error');
+ function reset(){
+   video.pause();
+   if(video.readyState||video.error)video.load();
+   video.controls=false;start.hidden=false;link.hidden=true;
+ }
+ reset();
+ start.addEventListener('click',()=>{
+   video.controls=true;start.hidden=true;
+   video.play().catch(()=>{if(dlg.open&&!video.error){video.controls=true;start.hidden=false}});
+   video.focus({preventScroll:true});
+ });
+ video.addEventListener('playing',()=>{start.hidden=true;link.hidden=true;video.controls=true});
+ video.addEventListener('error',()=>{start.hidden=true;link.hidden=false});
+ video.addEventListener('ended',reset);
+ dlg.addEventListener('close',reset);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
+})();
 </script></body></html>
