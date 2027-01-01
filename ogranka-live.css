@@ -212,3 +212,21 @@ h2,.service,.tag,.description h2,.role{text-wrap:balance}
  .hero :is(h1,.role,.lead,.actions,.play){animation-name:appear-oda;animation-duration:.58s}
  @keyframes appear-oda{from{opacity:0}to{opacity:1}}
 }
+@media(max-width:670px){
+ #reel form{right:0}
+ #reel .close{right:10px}
+ #reel{overflow-x:hidden}
+ #works .gesture span{max-width:9ch}
+}
+@media(max-width:500px){
+ #works .categories{max-width:284px}
+ #works .categories button{padding-inline:clamp(7px,2.1vw,10px)}
+ #works .categories button:nth-child(n+4){padding-inline:18px}
+}
+@media(min-width:501px) and (max-width:740px){#works .categories{max-width:100%}}
+@media(max-width:360px){
+ .hero .actions{gap:9px}
+ .hero .actions .btn,.hero .actions a:not(.btn){font-size:13px}
+ .hero .actions .btn{padding-inline:12px}
+ .hero .actions a:not(.btn){min-height:44px}
+}
