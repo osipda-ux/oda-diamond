@@ -23,6 +23,7 @@
 #reel .chapters {grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:470px){#reel .chapters{margin-inline:4px;gap:1px}#reel .chapters button{font-size:clamp(10.5px,3vw,13px);padding:0}}
 .shot.motion-site {background:#0b0c0c}
+.shot.motion-site.vybor video,.shot.motion-site.rybinsk video{background:radial-gradient(ellipse,#19221c,#0b0d0e)}
 .shot.motion-site video {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;object-fit:contain;opacity:0;transition:opacity .32s ease;z-index:1}
 .shot.motion-site.ready video {opacity:1}
 .shot.motion-site.ready img {opacity:0}
@@ -235,43 +236,58 @@ io.observe(grid);
 document.addEventListener('DOMContentLoaded',()=>{
  const pref=matchMedia('(prefers-reduced-motion: reduce)');
  const clips={vybor:'vybor',rybinsk:'weekend',practicum:'practicum',kontinuum:'kontinuum'};
- if(!window.IntersectionObserver || navigator.connection?.saveData)return;
+ if(navigator.connection?.saveData)return;
  const page=document.querySelector('#case4>img');
  if(page){
    const wrap=document.createElement('span');wrap.className='shot kontinuum';
    page.replaceWith(wrap);wrap.append(page);
  }
- const updates=[];
- for(const [name,file] of Object.entries(clips)){
-   for(const node of document.querySelectorAll('.shot.'+name)){
-     const article=node.closest('article'),dialog=node.closest('dialog');
-     let player=null,visible=false;
-     const active=()=>visible&&!document.hidden&&!pref.matches&&(dialog?dialog.open:article?.classList.contains('front')&&!article.hidden&&!document.querySelector('dialog[open]'));
-     const refresh=()=>{
-       if(!active()){
-         if(player&&!player.paused)player.pause();
-         if(pref.matches)node.classList.remove('ready');
-         return;
-       }
-       if(!player){
-         player=document.createElement('video');player.muted=true;player.defaultMuted=true;player.loop=true;player.playsInline=true;
-         player.setAttribute('aria-hidden','true');player.tabIndex=-1;
-         player.addEventListener('playing',()=>{if(active())node.classList.add('ready');else player.pause()});
-         player.addEventListener('error',()=>node.classList.remove('ready'));
-         player.src='oda-motion-'+file+'.mp4';
-         node.classList.add('motion-site');node.append(player);
-       }
-       if(player.paused)player.play().catch(()=>node.classList.remove('ready'));
-     };
-     const view=new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.18;refresh()},{threshold:[0,.18]});
-     view.observe(node);
-     if(article)new MutationObserver(refresh).observe(article,{attributes:true,attributeFilter:['class','hidden']});
-     updates.push(refresh);
-   }
+ const track=document.querySelector('.track');
+ const playing=new Map();
+ function mount(node){
+   if(playing.has(node))return playing.get(node);
+   const name=Object.keys(clips).find(n=>node.classList.contains(n));
+   if(!name)return null;
+   const player=document.createElement('video');
+   player.muted=true;player.defaultMuted=true;player.loop=true;player.playsInline=true;
+   player.setAttribute('aria-hidden','true');player.tabIndex=-1;
+   player.addEventListener('playing',()=>node.classList.add('ready'));
+   player.addEventListener('error',()=>node.classList.remove('ready'));
+   player.src='oda-motion-'+clips[name]+'.mp4';
+   node.classList.add('motion-site');node.append(player);
+   playing.set(node,player);
+   return player;
  }
- const sync=()=>updates.forEach(fn=>fn());
+ function sync(){
+   const dlg=document.querySelector('dialog[open]');
+   const target=dlg?dlg.querySelector('.shot'):track.querySelector('article.front .shot');
+   const rect=target?.getBoundingClientRect();
+   const visible=rect&&rect.height>0&&rect.top<innerHeight-12&&rect.bottom>12;
+   const active=visible&&!pref.matches&&!document.hidden?mount(target):null;
+   playing.forEach((v,node)=>{
+     if(v===active){
+       if(v.paused)v.play().catch(()=>node.classList.remove('ready'));
+     }else{
+       if(!v.paused)v.pause();
+       node.classList.remove('ready');
+     }
+   });
+ }
+ let pending=false;
+ function schedule(){
+   if(pending)return;
+   pending=true;
+   requestAnimationFrame(()=>{pending=false;sync()});
+ }
+ const watcher=new MutationObserver(schedule);
+ watcher.observe(track,{subtree:true,attributes:true,childList:true,attributeFilter:['class','hidden']});
+ document.querySelectorAll('dialog').forEach(el=>{
+   watcher.observe(el,{attributes:true,attributeFilter:['open']});
+   el.addEventListener('scroll',schedule,{passive:true});
+ });
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
  document.addEventListener('visibilitychange',sync);pref.addEventListener('change',sync);
- const observer=new MutationObserver(sync);
- document.querySelectorAll('dialog').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['open']}));
+ schedule();
 });
 </script></body></html>
