@@ -140,6 +140,55 @@
  #case14 .suslov-film{width:min(100%,42svh)}
  #case14 .film-start span{padding:9px 13px;font-size:12px}
 }
+/* Frame the same portrait as the film, anchored to the eyes. */
+.hero .light{
+  top:56px; bottom:0; right:auto; left:42.4%; width:60%;
+  overflow:hidden;
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 79%,transparent 100%),linear-gradient(90deg,transparent,#000 17% 85%,transparent);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 79%,transparent 100%),linear-gradient(90deg,transparent,#000 17% 85%,transparent);
+}
+.hero .portrait{
+  top:0; left:50%; translate:-72.2% 0; width:auto; height:192%; max-width:none;
+  transform-origin:72.2% 10%; object-fit:contain; object-position:50% 0;
+  filter:contrast(1.06) saturate(.91) brightness(1.02);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0% 40%,#000 58% 90%,transparent 99.9%);
+  mask-image:linear-gradient(90deg,transparent 0% 40%,#000 58% 90%,transparent 99.9%);
+}
+.hero .light::after{
+  mix-blend-mode:normal; opacity:1;
+  background:linear-gradient(90deg,#0c0a08,transparent 27% 82%,#0c0a08),
+    radial-gradient(ellipse 32% 51% at 24% 43%,#e997442c,transparent),
+    radial-gradient(ellipse 22% 43% at 78% 39%,#ffc26b12,transparent);
+}
+@media(min-width:671px) and (max-width:1050px){
+  .hero .light{left:44%;top:49px}
+}
+@media(min-width:671px) and (max-width:800px){
+  .hero .light{left:43%;width:66%}
+  .hero .portrait{height:176%}
+}
+@media(max-width:670px){
+  .hero .light{
+    left:50%;translate:-50% 0;top:44px;bottom:auto;
+    width:100vw;height:clamp(335px,109vw,590px);
+    -webkit-mask-image:linear-gradient(transparent,#000 10% 62%,transparent 99%);
+    mask-image:linear-gradient(transparent,#000 10% 62%,transparent 99%);
+  }
+  .hero .portrait{height:229%;left:54%;-webkit-mask-image:none;mask-image:none}
+  .hero .light::after{
+    background:linear-gradient(0deg,#0c0a08 1%,transparent 43%),
+      radial-gradient(ellipse 36% 45% at 15% 40%,#fba54036,transparent),
+      radial-gradient(ellipse 25% 35% at 88% 41%,#ffb56614,transparent);
+  }
+  .hero .intro{position:relative}
+}
+
+/* Keep the name legible when the browser recolours background gradients. */
+html[data-darkreader-mode] .hero h1 span{
+  background:none;color:#f1cc93;-webkit-text-fill-color:currentColor
+}
 </style></head><body id="top">
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar">
@@ -150,7 +199,7 @@
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap cover">
-<div class="light"><img class="portrait" src="assets/dmitry.jpg" width="1254" height="1254" alt="Дмитрий Осипов" fetchpriority="high"></div>
+<div class="light"><img class="portrait" src="oda-portrait-wide.webp" width="1122" height="1402" alt="Дмитрий Осипов" fetchpriority="high"></div>
 <div class="intro">
 <div class="film-heading"><h1>Дмитрий <span>Осипов</span></h1>
 <button type="button" class="film-trigger" data-modal="reel" aria-haspopup="dialog" aria-controls="reel" aria-label="Смотреть видео обо мне и проектах. Продолжительность — 1 минута 7 секунд">
